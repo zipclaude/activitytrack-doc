@@ -6,9 +6,13 @@ for the people (and agents) who work on them.
 | Project | What it is |
 |---|---|
 | [activitytrack](https://gitlab.com/activitytrack/activitytrack) | Android app |
-| [activitytrack-web](https://gitlab.com/activitytrack/activitytrack-web) | Server (Django) |
+| [activitytrack-web](https://gitlab.com/activitytrack/activitytrack-web) | Server (Django), also as an image for Docker and Podman |
 | [python3-activitytrack](https://gitlab.com/activitytrack/python3-activitytrack) | Library for the PC |
 | [activitytrack-cli](https://gitlab.com/activitytrack/activitytrack-cli), [-tui](https://gitlab.com/activitytrack/activitytrack-tui), [-desktop](https://gitlab.com/activitytrack/activitytrack-desktop) | Command line, text interface, tray application |
+
+The manuals as PDF are in the [releases](https://gitlab.com/activitytrack/activitytrack-doc/-/releases). How to install the
+server is with its code: [docs/INSTALL.md](https://gitlab.com/activitytrack/activitytrack-web/-/blob/main/docs/INSTALL.md),
+[docs/CONTAINER.md](https://gitlab.com/activitytrack/activitytrack-web/-/blob/main/docs/CONTAINER.md).
 
 ## Contents
 

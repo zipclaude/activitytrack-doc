@@ -1,4 +1,4 @@
-Versione 1.0.0-rc-2 (dicembre 2026). Per chi installa e amministra il server
+Versione 1.0.0-rc-3 (dicembre 2026). Per chi installa e amministra il server
 dell'organizzazione; chi usa l'app trova tutto nel *Manuale* di
 ActivityTrack.
 
@@ -25,6 +25,7 @@ pacchetto. In breve:
   delle release.
 - **RHEL / Oracle Linux 9, Arch, FreeBSD 14**: l'archivio `.tar.gz`, o un
   clone del repository.
+- **Docker o Podman**: l'immagine pronta (vedi *In un container*, più sotto).
 
 Il pacchetto prepara l'utente di servizio, le cartelle e il database, ma non
 avvia il servizio. Prima si scrive `/etc/activitytrack-web/settings.ini`:
@@ -34,6 +35,8 @@ avvia il servizio. Prima si scrive `/etc/activitytrack-web/settings.ini`:
 | `[server] base_url` | l'indirizzo HTTPS con cui i telefoni raggiungono il server; finisce nei codici QR. Con un percorso (`https://www.example.com/activitytrack`) l'app vive lì |
 | `[server] allowed_hosts` | i nomi e gli indirizzi con cui si raggiunge il server |
 | `[server] time_zone` | il fuso dei giorni e dei report (predefinito `Europe/Rome`) |
+| `[server] trusted_proxies` | gli indirizzi o le reti dei proxy su un'altra macchina di cui credere `X-Forwarded-For`, per il blocco dei tentativi di accesso (facoltativo) |
+| `[server] serve_static` | `true` se nessun web server manda i file statici: li manda ActivityTrack (così nel container) |
 | `[server] tls_pin` | solo con un certificato autofirmato: l'impronta della sua chiave, che l'app fissa |
 | `[database]` | SQLite (predefinito) o PostgreSQL |
 | `[files] max_mb`, `offload` | dimensione massima degli allegati; chi li invia: Django, nginx o Apache |
@@ -51,6 +54,32 @@ systemctl enable --now activitytrack-web.socket
 
 Davanti serve un web server (nginx o Apache): gli esempi sono in
 `/usr/share/activitytrack-web/deploy/`.
+
+### In un container
+
+Dalla 1.0.0-rc-3 c'è un'immagine per **Docker** e **Podman** (anche senza root), per amd64 e arm64:
+`registry.gitlab.com/activitytrack/activitytrack-web`, con copia su `ghcr.io/zipclaude/activitytrack-web`. I file sono in
+`deploy/container` del repository: si mettono in una cartella, si copia `env.example` in `.env` e lo si compila.
+
+| Database | File | Cosa si sceglie in `.env` |
+|---|---|---|
+| **SQLite**, per poche persone | `compose.yaml` | `DATA_DIR`, la cartella dei dati |
+| **PostgreSQL**, in un container suo | `compose.postgres.yaml` | anche `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_VERSION`, `POSTGRES_DATA_DIR` |
+
+In entrambi i casi serve `ATWEB_SERVER_BASE_URL`, l'indirizzo HTTPS del server.
+
+```sh
+cp env.example .env && chmod 600 .env     # poi si compila
+mkdir -p data postgres                    # Podman non crea le cartelle da solo
+docker compose up -d                      # PostgreSQL: docker compose -f compose.postgres.yaml up -d
+docker compose exec web activitytrack-web-manage setup --org "La mia azienda" --admin admin
+```
+
+Con PostgreSQL ogni comando vuole `-f compose.postgres.yaml`; con Podman si scrive `podman-compose`. Il server risponde in HTTP su
+`127.0.0.1:8000`: davanti serve un proxy con HTTPS (Caddy, nginx…). Ogni chiave di `settings.ini` si può scrivere in
+`.env` come `ATWEB_<SEZIONE>_<CHIAVE>`, per esempio `ATWEB_MAIL_HOST`; con `_FILE` in fondo il valore si legge da un file,
+per le password. **Aggiornare**: prima il backup, poi la nuova `ATWEB_VERSION` in `.env`, `docker compose pull` e
+`docker compose up -d`; il database si converte all'avvio. La guida completa è `docs/CONTAINER.md`.
 
 **Aggiornamento alla 1.0.** La 1.0 cambia il modello dei dati: la voce *Da fare* non è più un oggetto a parte, ma
 un'attività nello stato "Da fare" (vedi il *Manuale* dell'app). Il database si converte **da solo** con
@@ -484,7 +513,7 @@ di assenza hanno righe proprie e c'è la colonna `absence_min`.
 **Rendicontazione.** Il menu **"Rendicontazione"** scarica le attività del periodo, dell'azienda e della persona scelti come
 foglio per il cliente, in **ODS**, **XLSX** o **CSV**; **"Mese scorso"** e **"Questo mese"**, accanto ai filtri, impostano il
 periodo. Una riga per attività e giorno, con colonne fisse e in italiano: Day, Data, Dalle, Alle, Pause, Viaggio, Tempo, Spese,
-Km, Flag (vuota, da compilare a mano), Azienda, Cliente, Desc, Note, Orario Dec. In ODS e XLSX il tempo, le ore decimali e il
+Km, Flag (i **tag** dell'attività), Azienda, Cliente, Desc, Note, Orario Dec. In ODS e XLSX il tempo, le ore decimali e il
 totale sono **formule**, e restano righe vuote pronte per le aggiunte. *Tempo* è Alle − Dalle − Pause + Viaggio e coincide con il
 tempo rendicontato, arrotondato: *Dalle* e *Alle* sono l'inizio e la fine del lavoro, adattati all'arrotondamento; il viaggio si
 somma a parte, e un viaggio in mezzo al lavoro sta anche fra le pause, così conta una volta sola. Le **assenze non ci sono**. Con
@@ -517,6 +546,13 @@ sqlite3 /var/lib/activitytrack-web/activitytrack.sqlite3 ".backup '/root/activit
 
 Con PostgreSQL si usa `pg_dump activitytrack`.
 
+In un container, con SQLite basta la cartella `DATA_DIR`, copiata a server fermo; con PostgreSQL anche il dump:
+
+```sh
+docker compose stop && sudo tar -czf activitytrack-$(date +%F).tar.gz data && docker compose start
+docker compose -f compose.postgres.yaml exec -T db pg_dump -U activitytrack activitytrack > activitytrack.sql
+```
+
 **Dopo il ripristino di un backup** il server è più indietro dei telefoni e dei PC. Se ne accorgono da soli e gli
 rimandano ciò che manca: prima di lavorare sul web lascia che ogni dispositivo faccia una sincronizzazione.
 
@@ -535,4 +571,5 @@ rimandano ciò che manca: prima di lavorare sul web lascia che ogni dispositivo 
 | Un telefono o un PC dice "Aggiorna l'app per sincronizzare" | il server è alla 1.0 e il dispositivo no: aggiornare l'app o Desktop alla 1.0 |
 | Una modifica dal web non arriva subito | arriva entro 15 minuti; aprire l'app la fa arrivare subito |
 | Tempi diversi fra telefono e web | arrotondamenti personali del telefono: fissarli nella policy (§7) |
-| Dopo un aggiornamento il sito non risponde | `systemctl status activitytrack-web.socket activitytrack-web.service`, e il log con `journalctl -u activitytrack-web` |
+| Dopo un aggiornamento il sito non risponde | `systemctl status activitytrack-web.socket activitytrack-web.service`, e il log con `journalctl -u activitytrack-web`; in un container `docker compose logs web` |
+| In un container tutti sono bloccati dopo i tentativi sbagliati di uno solo | il proxy non manda `X-Forwarded-For`, o la sua rete non è in `ATWEB_SERVER_TRUSTED_PROXIES` |
