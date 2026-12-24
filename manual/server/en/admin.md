@@ -241,6 +241,10 @@ When the phone and the server have master data with the same name, they
 become one at the first sync, with the server's data. For tags the text
 counts: the name stays, the colour is the server's.
 
+**Deleting master data.** Only what no activity uses can be deleted. When a company, client, role, material or contact is in
+use the page says so and, where possible, offers **"Archive"** (*Archivia*): the item stays on the activities that use it and is no
+longer among the choices. Items deleted with an earlier version while still in use come back by themselves, archived.
+
 **Making your own master data central.** An administrator or a manager who has personal master data can make
 it central with the **Make mine central** (*Rendi centrali le mie*) button on the **Master data** pages
 (for a single item, **Make central** (*Rendi centrale*) on its page). The page first shows what will become
@@ -420,7 +424,10 @@ picks **"Assigned to"** (*"Assegnata a"*): it becomes the chosen
 person's and reaches their phones. While it is still in the To do state it can be reassigned: it then leaves the phones of
 whoever had it. The assignee sees "Assigned by …" (*Assegnata da …*) and works
 it as their own; the manager follows it on the *To-dos* (*Da fare*) page with
-**Person → "The whole team"** (*Persona → "Tutto il team"*).
+**Person → "The whole team"** (*Persona → "Tutto il team"*). An item that uses a **personal** company, client or role cannot be
+assigned to others, who do not see them: the page says so; make them central first (§6). A personal contact is copied for
+the person who receives the item. If the previous owner had already worked on it offline, that work is not lost: it becomes a
+new activity of theirs.
 
 On the **To-dos** page the buttons **"New to-do"** (*"Nuova voce"*) and **"New absence"** (*"Nuova assenza"*) sit at the top
 right, side by side.
@@ -430,7 +437,8 @@ right, side by side.
 ![An assigned to-do](../img/todo.png)
 
 **Checks after a sync.** When two phones changed the same activity and its
-segments overlap, the activity is marked **"To check"** (*"Da verificare"*). With times locked by
+segments overlap, the activity is marked **"To check"** (*"Da verificare"*). The same happens when an activity is closed on one
+device while another goes on working on it: the closing wins, the segments left open end there, and the activity is to be checked. With times locked by
 the policy, an administrator or the manager fixes it from the sheet on the
 web. A change the server refuses (for example locked central master data)
 shows on the phone as "Not synced", with the reason.
@@ -496,6 +504,9 @@ sqlite3 /var/lib/activitytrack-web/activitytrack.sqlite3 ".backup '/root/activit
 ```
 
 With PostgreSQL, use `pg_dump activitytrack`.
+
+**After restoring a backup** the server is behind the phones and the PCs. They notice by themselves and send again
+what it lacks: let every device sync once before working on the web.
 
 ## 11. Common problems
 

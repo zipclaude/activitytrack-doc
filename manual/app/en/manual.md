@@ -972,6 +972,10 @@ wins, field by field. Some cases are left to look at:
 - segments overlapping after a sync: the activity screen says **"To
   check"**; fix the times (with times locked by the policy the
   administrator or the manager fixes them on the web) and the mark goes;
+- an activity closed on one device while another went on with it: the closing wins and the activity is **"To
+  check"**;
+- a to-do given to someone else while you worked on it offline: the work stays yours, in a new activity;
+- a company, client or role deleted elsewhere but used by your activities: it stays on the phone, archived;
 - two activities running when the policy does not allow it: the older one
   is suspended and a notification says so;
 - a change the server refuses: it shows under **"Not synced"** with the

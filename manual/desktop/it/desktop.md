@@ -67,12 +67,13 @@ scarica i dati dell'utente e li tiene aggiornati.
 **Impostazioni → Sincronizzazione** mostra server, utente, organizzazione, le
 modifiche in attesa e quelle rifiutate dal server (**"Non sincronizzati"**),
 con **"Sincronizza ora"**, **"Associa di nuovo…"** e **"Dissocia"**. Dissociando
-il PC tiene i suoi dati; associandolo a un altro server o utente li riparte
-da zero.
+il PC tiene i suoi dati, comprese le modifiche non ancora inviate, che partono quando lo associ di nuovo allo stesso
+server e utente; associandolo a un altro server o utente riparte da zero.
 
 Il token di accesso sta nel portachiavi del sistema (KWallet, GNOME Keyring,
 Gestione credenziali di Windows). Senza portachiavi sta in un file leggibile
-solo dal proprio utente, e la pagina lo dice.
+solo dal proprio utente, e la pagina lo dice. Se il portachiavi è bloccato la sincronizzazione non può partire: la
+pagina lo segnala, e basta sbloccarlo.
 
 ## 4. L'icona e il menu
 
@@ -185,7 +186,8 @@ Il modulo completo si apre anche dal menu **⋯** della Home, **"Modulo completo
 
 **"Assenza"** (Home o menu) chiede il **tipo** (Assenza, Ferie, Permesso, Malattia), l'**azienda** (facoltativa: vuota =
 tutte), **dal / al** giorno e gli **orari** facoltativi (un permesso). Senza orari si crea uno spezzone per ogni giorno
-lavorativo, secondo l'orario di lavoro e saltando i giorni liberi; si possono pianificare ferie future. Le assenze sono
+lavorativo, secondo l'orario di lavoro e saltando i giorni liberi; si possono pianificare ferie future. Se
+non hai impostato un orario di lavoro, ogni giorno vale per intero (00:00–23:59). Le assenze sono
 contate a parte nei report.
 
 ### Il modulo completo
@@ -198,7 +200,9 @@ Per un'attività esistente la scheda ha in cima lo **stato** (pastiglia "In <sta
 dello stato: Avvia, Pausa, Stop, Riapri, Ripristina…). **Riapri** chiede sempre conferma. Mostra anche i **tempi**: ogni tratto (lavoro,
 viaggio, pausa) si può modificare o eliminare, e se ne aggiunge uno nuovo,
 quando la policy lo permette. Due tratti sovrapposti segnano l'attività
-**"da verificare"**.
+**"da verificare"**, e così le modifiche fatte insieme da due dispositivi alla stessa attività (per esempio chiusa sul
+telefono mentre il PC continuava). Salvando, il modulo cambia solo i campi che hai toccato: gli altri tengono i
+valori più recenti, anche se arrivati mentre era aperto.
 
 L'**azienda** viene prima del **cliente** e ne filtra l'elenco; scegliendo un
 cliente conosciuto, l'azienda diventa la sua.
@@ -288,7 +292,7 @@ Gli stessi del telefono, come **notifiche** del desktop:
 - **"Nessuna attività oggi"** dopo l'inizio dell'orario di lavoro: Assente
   tutto il giorno, Avvia un'attività;
 - un **Da fare pianificato** in arrivo: Avvia, Posticipa, Ripianifica;
-- la **fine prevista** di un'attività: Sì, stop; No, continua.
+- la **fine prevista** di un'attività: Sì, stop; No, continua. La domanda arriva una volta sola.
 
 Su Linux le notifiche hanno i pulsanti. Su Windows, o dove le notifiche non
 li hanno, un clic apre la domanda in una finestra:
@@ -404,4 +408,5 @@ telefono (posizione, chiamate, widget…) non lo riguardano.
 | "Aggiorna l'app per sincronizzare" | Il server è alla 1.0 e il PC no: aggiorna ActivityTrack Desktop |
 | "Il server non accetta più questa versione" | Aggiorna ActivityTrack Desktop (Impostazioni → Generale, "Controlla ora") |
 | "Va aggiornato il server" | Avvisa l'amministratore di ActivityTrack Web |
+| "Il token di accesso non si legge dal portachiavi" | Sblocca il portachiavi del sistema; se non basta, associa di nuovo il PC: i dati restano |
 | Un'attività fatta sul telefono non compare | Arriva entro 30 secondi; **F5** ("Sincronizza") la porta subito |

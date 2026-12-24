@@ -70,8 +70,8 @@ user's data and keeps them up to date.
 **Impostazioni → Sincronizzazione** (settings → sync) shows server, user, organisation, the
 changes waiting and those the server refused (**"Non sincronizzati"**), with
 **"Sincronizza ora"** (sync now), **"Associa di nuovo…"** (pair again) and
-**"Dissocia"** (unpair). Unpaired, the PC keeps its data; paired with another
-server or user it starts again from nothing.
+**"Dissocia"** (unpair). Unpaired, the PC keeps its data and the changes not sent yet, which leave when it is paired again
+with the same server and user; paired with another server or user it starts again from nothing.
 
 The access token is kept in the system's keyring (KWallet, GNOME Keyring,
 Windows Credential Manager). Without one it is in a file only one's own user
@@ -190,7 +190,8 @@ The full form opens from the Home's **⋯** menu too, **"Modulo completo…"**.
 
 **"Assenza"** (Home or menu) asks the **kind** (Assenza, Ferie, Permesso, Malattia — absence, holiday, leave, sick leave),
 the **company** (optional: empty = all), the **from / to** day and optional **times** (a leave). Without times one segment
-is created per working day, following the working hours and skipping days off; future holidays can be planned. Absences are
+is created per working day, following the working hours and skipping days off; future holidays can be planned. When no
+working hours are set, each day counts whole (00:00–23:59). Absences are
 counted apart in the reports.
 
 ### The full form
@@ -202,7 +203,9 @@ the policy says (it may rename, hide or require them). For an existing
 activity the top shows the **state** (pill "In <state> since", the work total and the state's buttons: Start, Pause, Stop,
 Reopen, Restore…). **Reopen** always asks for confirmation. It also shows the **times**: each segment (work, travel, pause) can
 be changed or deleted, and a new one added, when the policy allows it. Two
-overlapping segments mark the activity **"da verificare"** (to check).
+overlapping segments mark the activity **"da verificare"** (to check), and so do changes made to the same activity by two
+devices at once (for example closed on the phone while the PC went on). Saving changes only the fields you touched: the
+others keep their latest values, even those that came while the form was open.
 
 The **company** comes before the **client** and filters its list; a known
 client chosen brings its company.
@@ -294,7 +297,7 @@ The phone's, as desktop **notifications**:
 - **"Nessuna attività oggi"** (no activity today) after the working hours
   start: absent all day, start an activity;
 - a **planned To-do** coming: start, postpone, re-plan;
-- the **planned end** of an activity: yes, stop; no, go on.
+- the **planned end** of an activity: yes, stop; no, go on. It is asked once.
 
 On Linux the notifications have the buttons. On Windows, or where the
 notifications have none, a click opens the question in a window:
@@ -408,4 +411,5 @@ phone-only keys (location, calls, widgets…) do not concern it.
 | "Aggiorna l'app per sincronizzare" (update the app to sync) | The server is on 1.0 and the PC is not: update ActivityTrack Desktop |
 | "Il server non accetta più questa versione" (version no longer accepted) | Update ActivityTrack Desktop (Impostazioni → Generale, "Controlla ora") |
 | "Va aggiornato il server" (the server must be updated) | Tell the ActivityTrack Web administrator |
+| "Il token di accesso non si legge dal portachiavi" (the access token cannot be read) | Unlock the system's keyring; if that is not enough, pair the PC again: the data stay |
 | An activity made on the phone does not show | It comes within 30 seconds; **F5** ("Sincronizza") brings it at once |

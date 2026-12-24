@@ -242,6 +242,11 @@ Se sul telefono e sul server c'è un'anagrafica con lo stesso nome,
 diventano una sola alla prima sincronizzazione, con i dati del server. Per i
 tag conta il testo: il nome resta, il colore è quello del server.
 
+**Eliminare un'anagrafica.** Si elimina solo ciò che nessuna attività usa. Se un'azienda, un cliente, un ruolo, un
+materiale o un contatto è in uso, la pagina lo dice e, dove è possibile, propone **"Archivia"**: la voce resta sulle attività
+che la usano e non compare più tra le scelte. Le voci eliminate con una versione precedente mentre erano ancora in uso
+tornano da sole, archiviate.
+
 **Rendere centrali le proprie anagrafiche.** Un amministratore o un responsabile che ha anagrafiche
 personali può renderle centrali dal pulsante **Rendi centrali le mie** nelle pagine di **Anagrafiche**
 (per una sola voce, **Rendi centrale** nella sua pagina). La pagina mostra prima cosa diventerà
@@ -419,6 +424,9 @@ email sono tradotti; ciò che scrivi (nomi, note) resta com'è.
 **Da fare assegnate.** Un responsabile, o un amministratore, crea un'attività Da fare
 e sceglie **"Assegnata a"**: diventa della persona scelta e arriva
 sui suoi telefoni. Finché è nello stato Da fare si può riassegnare: sparisce dai telefoni di chi l'aveva.
+Una voce che usa un'azienda, un cliente o un ruolo **personale** non si può assegnare ad altri, che non li vedono: la pagina
+lo dice, e si risolve rendendoli centrali (§6). Un contatto personale viene copiato per chi riceve la voce.
+Se chi l'aveva ci ha già lavorato senza rete, il suo lavoro non si perde: diventa una sua attività nuova.
 Chi la riceve vede "Assegnata da …" e la lavora come le sue; il
 responsabile la segue nella pagina *Da fare* con **Persona → "Tutto il
 team"**.
@@ -431,7 +439,8 @@ Nella pagina **Da fare** i pulsanti **"Nuova voce"** e **"Nuova assenza"** stann
 
 **Verifiche dopo la sincronizzazione.** Se due telefoni hanno modificato la
 stessa attività e i tratti si sovrappongono, l'attività diventa **"da
-verificare"**. Con gli orari bloccati dalla policy la correggono un
+verificare"**. Lo stesso succede quando un'attività viene chiusa su un dispositivo mentre un altro continua a lavorarci:
+la chiusura vince, i tratti rimasti aperti finiscono lì e l'attività va controllata. Con gli orari bloccati dalla policy la correggono un
 amministratore o il responsabile, dalla scheda sul web. Una modifica che il
 server rifiuta (per esempio un'anagrafica centrale bloccata) compare sul
 telefono come "Non sincronizzati", con il motivo.
@@ -498,6 +507,9 @@ sqlite3 /var/lib/activitytrack-web/activitytrack.sqlite3 ".backup '/root/activit
 ```
 
 Con PostgreSQL si usa `pg_dump activitytrack`.
+
+**Dopo il ripristino di un backup** il server è più indietro dei telefoni e dei PC. Se ne accorgono da soli e gli
+rimandano ciò che manca: prima di lavorare sul web lascia che ogni dispositivo faccia una sincronizzazione.
 
 ## 11. Problemi frequenti
 

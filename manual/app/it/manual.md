@@ -1007,6 +1007,11 @@ recente, campo per campo. Alcuni casi restano da guardare:
   dell'attività dice **"Da verificare"**; si correggono gli orari (con gli
   orari bloccati dalla policy li corregge dal web l'amministratore o il
   responsabile) e il segno sparisce;
+- un'attività chiusa su un dispositivo mentre un altro continuava a lavorarci: la chiusura vince e l'attività è
+  **"Da verificare"**;
+- una voce *Da fare* riassegnata a un altro mentre ci lavoravi senza rete: il lavoro resta tuo, in un'attività
+  nuova;
+- un'azienda, un cliente o un ruolo eliminato altrove ma usato dalle tue attività: resta sul telefono, archiviato;
 - due attività in corso, quando la policy non le ammette insieme: la più
   vecchia diventa Sospesa e una notifica lo dice;
 - una modifica che il server rifiuta: compare sotto **"Non
