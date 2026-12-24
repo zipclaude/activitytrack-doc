@@ -1,4 +1,4 @@
-Version 1.0.0-rc-1 (November 2026). Please report any difference between this
+Version 1.0.0-rc-2 (December 2026). Please report any difference between this
 manual and the app. The *Quick start* sums up daily use in a few pages; this
 manual covers everything: **Part I** how to use the app, **Part II** the
 reference (settings, entities, states, flows).
@@ -455,6 +455,8 @@ opens centred on that day's working hours.
 
 Optional fields have an ✕ to empty them.
 
+An end equal to the start is refused; **00:00 – 00:00** is the whole day.
+
 ![The 5-minute grid: range 09:15–10:40, the other segments hatched](img/time-grid.png)
 
 ### Emptying a field
@@ -462,6 +464,10 @@ Text fields (description, notes, names, tags, references, agenda search…)
 show an **✕** as soon as they hold text: tap it and the field is emptied. In
 the client search boxes the ✕ empties the search and lists everything again;
 the chosen client stays until you pick another.
+
+### Saving a form
+"Save" writes only the fields you changed. If a sync or a command from the notification changed the same item in the
+meantime, the other fields keep their latest values. This holds for activities, to-dos and master data.
 
 ---
 
@@ -552,7 +558,7 @@ when you reopen the app.
   Without an answer the activity goes on.
 - **Pause** every 15 minutes ("Still on pause?"), muted during the lunch
   break.
-- **Summary** at the end of working hours: the day's total.
+- **Summary** at the end of working hours: the day's total (also when they end at midnight).
 
 ### Location (automatic)
 - One point every 5 minutes (settable), every minute while travelling (settable), plus one when the phone moves. Positions leave the phone only with an explicit track export (see *Tracks*).
@@ -564,7 +570,8 @@ when you reopen the app.
   otherwise "Work since hh:mm" or "Still travelling".
 - Travel km are the distance between the recorded positions (2 minutes apart or less) or road
   distances (OSRM) where they are farther apart, and the locality comes from the address
-  service (Nominatim), when the network is available.
+  service (Nominatim), when the network is available. When no road is found, or the service does not answer for a couple
+  of hours, the straight line × factor is used.
 
 Tap the notification **buttons**, not the text: the text opens the app and
 closes the notification without running the action. If the buttons are not
@@ -613,7 +620,8 @@ delete it.
 ### Attachments
 Buttons **Photo** (camera), **Voice** (records until "Stop and save"),
 **File** (any document). Tapping an attachment: "Open" or "Delete".
-Files live in the data folder, under `attachments/<year>/<activity>/`.
+Files live in the data folder, under `attachments/<year>/<activity>/`. If the data folder does not take the file (full
+or no longer accessible), what you captured stays on the screen: **"Try again"** or **"Discard"**.
 
 ### Calls with clients
 With recognition on (Settings → **Calls**, incoming and outgoing
@@ -645,7 +653,7 @@ Calls with unknown numbers are ignored.
 **Stop** from the app (button or drag) closes the activity:
 - with "Editable times" you can give the **End**: empty = now; otherwise the activity closes at that time, even **up to 24
   hours in the future** (useful to stop just before a planned break). If another activity starts before that time, the
-  end of the first is **moved back** to the start of the new one, with a notice. Beyond 24 hours, or without "Editable
+  end of the first is **moved back** to the start of the new one, with a notice; work already done is never deleted. Beyond 24 hours, or without "Editable
   times", the end cannot be in the future;
 - if the activity lasted **under a minute** (no attachments or expenses), a notice with **"Discard"**: it probably started
   by mistake;
@@ -787,6 +795,10 @@ the same day too, if the planned start is after the due time: aligning removes t
   reminder), **Done** (ticks it, recording no time), **Delete**. An item ticked by mistake goes back with **"Put back to do"**.
 - After "done", "postponed", "Delete", "Restore" or "Remove the plan", a message with **"Undo"** appears at the bottom for a
   few seconds.
+  If the activity changed in the meantime it is not undone, and the app says so ("Not undone: it changed in the
+  meantime").
+- **Postponing** moves the planned segments too; an item for a whole day already past starts again from today. If you
+  discard a start made by mistake, its plan comes back.
 - An imported item that was deleted is not restored by the next management-system sync.
 
 **Bin.** Instead of "Ignored": **Delete** moves the activity (to do, closed or absence) to the **Bin** ("Bin" chip in the
@@ -965,7 +977,9 @@ contacts of your own.
 **Management systems.** When a user has several phones, only one sends the
 activities to the management systems (chosen on the web); the others only
 import and say so ("Another phone of yours sends to the management
-system").
+system"). An activity the management system refuses is reported and the others are sent all the same. If the system does
+not answer while sending, the app says so: look there whether the record arrived **before synchronising again**, or it
+could be there twice.
 
 **Conflicts.** When the same data changes in two places, the latest change
 wins, field by field. Some cases are left to look at:
@@ -976,18 +990,24 @@ wins, field by field. Some cases are left to look at:
   check"**;
 - a to-do given to someone else while you worked on it offline: the work stays yours, in a new activity;
 - a company, client or role deleted elsewhere but used by your activities: it stays on the phone, archived;
+- master data you delete on the phone while the server still uses it: it comes back;
 - two activities running when the policy does not allow it: the older one
   is suspended and a notification says so;
 - a change the server refuses: it shows under **"Not synced"** with the
   reason; **"Discard the change"** brings back the server's version (a
   record that never reached the server is deleted).
 
+**If something goes wrong.** An item that cannot be sent does not stop the others: it goes to the "Not synced" list. If the sync
+itself fails, the page always shows why and the app tries again by itself. After the server is restored from a backup, the
+phone sends it again what it lacks, and nothing is lost.
+
 **Policy from the server.** With a server the policy comes from there and
 wins over a `policy.json` in the data folder (next section); it is updated
 at every sync.
 
 **Unpairing and revocation.** **"Unpair"** detaches the phone from the
-server: the data stay on the phone; syncing again needs a new code. If the
+server: the data stay on the phone; syncing again needs a new code. Paired again with the same server and user, it also
+sends the changes that had not left yet. If the
 pairing is revoked on the web, the page says "The server revoked this
 phone's pairing" and syncing stops, again without losing data.
 

@@ -1,3 +1,9 @@
+activitytrack-doc (1.0.0~rc-2-1) unstable; urgency=medium
+
+  * RELEASE CANDIDATE 2 of 1.0 (tag v1.0.0-rc-2).
+
+ -- ActivityTrack contributors <noreply@activitytrack.invalid>  Thu, 24 Dec 2026 18:51:40 +0000
+
 activitytrack-doc (1.0.0~rc-1-1) unstable; urgency=medium
 
   * RELEASE CANDIDATE 1 of 1.0 (tag v1.0.0-rc-1).

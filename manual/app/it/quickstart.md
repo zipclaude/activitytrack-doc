@@ -1,4 +1,4 @@
-Versione 1.0.0-rc-1 · per l'uso di tutti i giorni; il *Manuale* spiega tutto il
+Versione 1.0.0-rc-2 · per l'uso di tutti i giorni; il *Manuale* spiega tutto il
 resto.
 
 ## 1. Prima volta

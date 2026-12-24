@@ -1,4 +1,4 @@
-Versione 1.0.0-rc-1 (novembre 2026). Segnalare ogni differenza tra questo manuale
+Versione 1.0.0-rc-2 (dicembre 2026). Segnalare ogni differenza tra questo manuale
 e l'app. La *Guida rapida* riassume in poche pagine l'uso quotidiano; questo
 manuale descrive tutto: la **Parte I** l'uso, la **Parte II** il riferimento
 (impostazioni, entità, stati, flussi).
@@ -467,6 +467,8 @@ giorno.
   sono occupate da altri tratti di quel giorno.
 I campi facoltativi hanno la ✕ per svuotarli.
 
+Una fine uguale all'inizio non è accettata; **00:00 – 00:00** vale per l'intera giornata.
+
 ![La griglia a 5 minuti: intervallo 09:15–10:40, gli altri tratti tratteggiati](img/time-grid.png)
 
 ### Svuotare un campo
@@ -475,6 +477,10 @@ ricerca dell'Agenda…) compare una **✕** appena contengono del testo: la
 tocchi e il campo si svuota. Nelle caselle cliente con ricerca la ✕ svuota
 la ricerca e mostra di nuovo tutto l'elenco; il cliente scelto resta finché
 non ne scegli un altro.
+
+### Salvare un modulo
+"Salva" scrive solo i campi che hai cambiato. Se nel frattempo una sincronizzazione o un comando dalla notifica ha
+modificato la stessa voce, gli altri campi tengono i valori più recenti. Vale per attività, *Da fare* e anagrafiche.
 
 ---
 
@@ -501,6 +507,7 @@ Quattro pulsanti, nel riquadro "Nessuna attività in corso" della Home o, con un
 - **Passata**: **Data** (vuota = oggi), **Inizio / Fine** sulla stessa riga e i **Tratti** visibili; un solo
   pulsante **"Salva"**. L'attività è registrata già chiusa, senza domande sulle attività in corso. Una data futura
   propone di pianificarla come *Da fare*.
+- Se la policy nasconde il campo Cliente, l'attività parte e si registra senza cliente.
 - I pulsanti in basso sono **Lavoro** (verde) e **Viaggio** (blu): dicono cosa succede ("Avvia adesso", "Avvia dalle
   HH:MM", "Registra HH:MM–HH:MM").
 
@@ -568,7 +575,7 @@ ricompare quando riapri l'app.
   "Sì", "Pausa" o "Stop alle hh:mm" (ferma all'ultima conferma, se te ne eri
   dimenticato). Se non rispondi l'attività continua.
 - **Pausa** ogni 15 minuti ("Ancora in pausa?"), muto durante la pausa pranzo.
-- **Riepilogo** a fine orario di lavoro: il totale del giorno.
+- **Riepilogo** a fine orario di lavoro: il totale del giorno (anche quando l'orario finisce a mezzanotte).
 
 ### Posizione (automatica)
 - Un punto ogni 5 minuti (impostabile), ogni minuto in viaggio (impostabile), più uno quando il telefono si muove. Le posizioni escono dal telefono solo con un'esportazione esplicita del tracciato (vedi *Tracciati*).
@@ -581,7 +588,8 @@ ricompare quando riapri l'app.
   "Lavoro dalle hh:mm" o "Sono ancora in viaggio".
 - I km del viaggio sono la distanza tra le posizioni registrate (a 2 minuti o meno l'una dall'altra) o la
   distanza su strada (OSRM) dove sono più distanti, e la località proposta
-  dal servizio di indirizzi (Nominatim), quando la rete è disponibile.
+  dal servizio di indirizzi (Nominatim), quando la rete è disponibile. Se una strada non si trova, o il servizio
+  non risponde per un paio d'ore, si usa la linea retta × fattore.
 
 Tocca i **pulsanti** delle notifiche, non il testo: il testo apre l'app e
 chiude la notifica senza eseguire l'azione. Se i pulsanti non si vedono,
@@ -631,7 +639,8 @@ consumo** descrizione, unità e costo vengono copiati e restano modificabili
 Pulsanti **Foto** (fotocamera), **Nota voc.** (registra finché non tocchi
 "Ferma e salva"), **File** (qualsiasi documento). Toccando un allegato:
 "Apri" o "Elimina". I file stanno nella cartella dati, in
-`attachments/<anno>/<attività>/`.
+`attachments/<anno>/<attività>/`. Se la cartella dati non accetta il file (piena o non più accessibile), quello che hai
+acquisito resta sullo schermo: **"Riprova"** oppure **"Scarta"**.
 
 ### Chiamate con i clienti
 Se attivi il riconoscimento (Impostazioni → **Chiamate**, entranti e uscenti
@@ -665,7 +674,7 @@ Le chiamate con numeri sconosciuti vengono ignorate.
 - con "Orari modificabili" puoi indicare la **Fine**: vuoto = adesso; altrimenti l'attività si chiude a
   quell'ora, anche **fino a 24 ore nel futuro** (utile per fermarsi un attimo prima di una pausa programmata). Se
   nel frattempo parte un'altra attività prima di quell'ora, la fine della prima viene **anticipata** all'inizio
-  della nuova, con un avviso. Più in là di 24 ore, o senza "Orari modificabili", la fine non può essere nel futuro;
+  della nuova, con un avviso; il lavoro già fatto non viene mai eliminato. Più in là di 24 ore, o senza "Orari modificabili", la fine non può essere nel futuro;
 - se l'attività è durata **meno di un minuto** (senza allegati né spese), un avviso con **"Scarta"**: probabilmente
   era partita per errore;
 - **"Stop rapido"** ferma subito senza guardare il resto; **"Annulla"** lascia tutto com'era.
@@ -812,6 +821,10 @@ giorno, se l'inizio pianificato è dopo l'ora di scadenza: allineando, l'ora di 
   torna indietro con **"Rimetti da fare"**.
 - Dopo "fatta", "posticipata", "Elimina", "Ripristina" o "Togli pianificazione", in basso compare per qualche secondo
   un messaggio con **"Annulla"**.
+  Se nel frattempo l'attività è cambiata, l'annullamento non si fa e l'app lo dice ("Non annullato: nel frattempo è
+  cambiata").
+- **Posticipare** sposta anche i tratti pianificati; una voce per tutto il giorno già passata riparte da oggi. Se
+  scarti un avvio fatto per errore, la pianificazione torna.
 - Una voce importata e poi eliminata non è ripristinata dalla sincronizzazione del gestionale successiva.
 
 **Cestino.** Al posto di "Ignorate": **Elimina** sposta l'attività (da fare, chiusa o assenza) nel **Cestino**
@@ -999,7 +1012,9 @@ centrale puoi aggiungere sedi e contatti tuoi.
 
 **Gestionali.** Se un utente ha più telefoni, solo uno invia le attività ai
 gestionali (lo sceglie il web); gli altri importano soltanto e lo dicono
-("Al gestionale invia un altro tuo telefono").
+("Al gestionale invia un altro tuo telefono"). Un'attività rifiutata dal gestionale viene segnalata e le altre
+partono lo stesso. Se il gestionale non risponde durante l'invio, l'app avvisa: controlla lì se la registrazione è
+arrivata **prima di sincronizzare di nuovo**, altrimenti potrebbe esserci due volte.
 
 **Conflitti.** Se lo stesso dato cambia in due posti, vince la modifica più
 recente, campo per campo. Alcuni casi restano da guardare:
@@ -1012,11 +1027,16 @@ recente, campo per campo. Alcuni casi restano da guardare:
 - una voce *Da fare* riassegnata a un altro mentre ci lavoravi senza rete: il lavoro resta tuo, in un'attività
   nuova;
 - un'azienda, un cliente o un ruolo eliminato altrove ma usato dalle tue attività: resta sul telefono, archiviato;
+- un'anagrafica che elimini sul telefono ma che sul server è ancora in uso: torna;
 - due attività in corso, quando la policy non le ammette insieme: la più
   vecchia diventa Sospesa e una notifica lo dice;
 - una modifica che il server rifiuta: compare sotto **"Non
   sincronizzati"** con il motivo; **"Scarta la modifica"** riporta la
   versione del server (un elemento mai arrivato al server viene eliminato).
+
+**Se qualcosa non va.** Una voce che non si può inviare non ferma le altre: finisce nell'elenco "Non sincronizzati". Se
+invece la sincronizzazione non riesce, la pagina ne mostra sempre il motivo e l'app riprova da sola. Dopo il ripristino di un
+backup del server, il telefono gli rimanda ciò che manca, senza perdere nulla.
 
 **Policy dal server.** Con il server la policy arriva da lì e prevale su un
 `policy.json` nella cartella dati (§ seguente); si aggiorna a ogni
@@ -1024,7 +1044,7 @@ sincronizzazione.
 
 **Dissociare e revoca.** **"Dissocia"** stacca il telefono dal server: i
 dati restano sul telefono; per sincronizzare di nuovo serve un nuovo
-codice. Se l'associazione viene revocata dal web, la pagina dice "Il server
+codice. Associandolo allo stesso server con lo stesso utente, partono anche le modifiche non ancora inviate. Se l'associazione viene revocata dal web, la pagina dice "Il server
 ha revocato l'associazione di questo telefono" e la sincronizzazione si
 ferma, sempre senza perdere dati.
 
