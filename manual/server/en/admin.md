@@ -479,6 +479,16 @@ the allowed formats and the longest period (`exportMaxDays`); when it does not a
 the **"Full CSV"** (*"CSV completo"*; semicolon and byte order mark, like the others) stays: one row per activity and day with all the columns, the recorded and the rounded
 minutes; absence segments have rows of their own and there is an `absence_min` column.
 
+**Timesheet.** The **"Timesheet"** menu (*"Rendicontazione"*) downloads the activities of the chosen period, company and person
+as a sheet for the customer, in **ODS**, **XLSX** or **CSV**; **"Last month"** and **"This month"** (*"Mese scorso"*, *"Questo
+mese"*), next to the filters, set the period. One row per activity and day, with fixed columns, always in Italian: Day, Data (date),
+Dalle (from), Alle (to), Pause, Viaggio (travel), Tempo (time), Spese (expenses), Km, Flag (empty, to be filled by hand), Azienda
+(company), Cliente (client), Desc, Note, Orario Dec. (decimal hours). In ODS and XLSX the time, the decimal hours and the total are
+**formulas**, and empty rows are left ready for additions. *Tempo* is Alle − Dalle − Pause + Viaggio and equals the reported,
+rounded time: *Dalle* and *Alle* are the start and the end of the work, adjusted to the rounding; the travel is added apart, and a
+travel in the middle of the work is among the pauses too, so it counts once. **Absences are not in it**. With more people there is
+a sheet for each (in the CSV, the column Persona). The policy of the CSV format applies.
+
 **Print / PDF** (*Stampa / PDF*) prints the page with a print style sheet (no menu, filters or tabs, the table's head
 repeated, the chosen sort and columns kept); for a PDF use the browser's print.
 

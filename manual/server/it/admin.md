@@ -481,6 +481,15 @@ consentiti e il periodo massimo (`exportMaxDays`); se non consente, la pagina lo
 completo"** (punto e virgola e BOM, come gli altri): una riga per attività e giorno con tutte le colonne, i minuti registrati e quelli arrotondati; gli spezzoni
 di assenza hanno righe proprie e c'è la colonna `absence_min`.
 
+**Rendicontazione.** Il menu **"Rendicontazione"** scarica le attività del periodo, dell'azienda e della persona scelti come
+foglio per il cliente, in **ODS**, **XLSX** o **CSV**; **"Mese scorso"** e **"Questo mese"**, accanto ai filtri, impostano il
+periodo. Una riga per attività e giorno, con colonne fisse e in italiano: Day, Data, Dalle, Alle, Pause, Viaggio, Tempo, Spese,
+Km, Flag (vuota, da compilare a mano), Azienda, Cliente, Desc, Note, Orario Dec. In ODS e XLSX il tempo, le ore decimali e il
+totale sono **formule**, e restano righe vuote pronte per le aggiunte. *Tempo* è Alle − Dalle − Pause + Viaggio e coincide con il
+tempo rendicontato, arrotondato: *Dalle* e *Alle* sono l'inizio e la fine del lavoro, adattati all'arrotondamento; il viaggio si
+somma a parte, e un viaggio in mezzo al lavoro sta anche fra le pause, così conta una volta sola. Le **assenze non ci sono**. Con
+più persone c'è un foglio per ciascuna (nel CSV, la colonna Persona). Vale la policy del formato CSV.
+
 **Stampa / PDF** stampa la pagina con un foglio di stile apposito (senza menu, filtri e schede, con l'intestazione della
 tabella ripetuta, e con l'ordine e le colonne scelti); per il PDF si usa la stampa del browser.
 
